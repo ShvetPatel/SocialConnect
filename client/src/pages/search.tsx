@@ -50,7 +50,10 @@ export default function Search() {
 
   const connectMutation = useMutation({
     mutationFn: async (addresseeId: string) => {
-      await apiRequest("POST", "/api/connections", { addresseeId });
+      await apiRequest("/api/connections", { 
+        method: "POST", 
+        body: JSON.stringify({ addresseeId }) 
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/users/search"] });

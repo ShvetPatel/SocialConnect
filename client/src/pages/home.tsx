@@ -41,7 +41,7 @@ export default function Home() {
 
   const likeMutation = useMutation({
     mutationFn: async (postId: string) => {
-      await apiRequest("POST", `/api/posts/${postId}/like`);
+      await apiRequest(`/api/posts/${postId}/like`, { method: "POST" });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/posts"] });

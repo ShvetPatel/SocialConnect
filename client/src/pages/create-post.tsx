@@ -53,9 +53,12 @@ export default function CreatePost() {
         ? `${content}\n\n${selectedTags.join(" ")}`
         : content;
       
-      await apiRequest("POST", "/api/posts", {
-        content: postContent,
-        visibility,
+      await apiRequest("/api/posts", {
+        method: "POST",
+        body: JSON.stringify({
+          content: postContent,
+          visibility,
+        }),
       });
     },
     onSuccess: () => {

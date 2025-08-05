@@ -1,208 +1,151 @@
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { useToast } from "@/hooks/use-toast";
-import { isUnauthorizedError } from "@/lib/authUtils";
-import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Card } from "@/components/ui/card";
+import { Heart, MessageCircle, Share2, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { ThumbsUp, MessageCircle, Share, MoreHorizontal } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { formatDistanceToNow } from "date-fns";
+import type { Post, User } from "@shared/schema";
 
 interface PostCardProps {
-  post: any;
-  onLike: () => void;
-  isLiking: boolean;
+  post: Post & { 
+    author: User; 
+    isLiked?: boolean; 
+    likesCount: number; 
+    commentsCount: number; 
+  };
+  currentUser?: User;
+  onLike: (postId: string) => void;
+  onDelete?: (postId: string) => void;
 }
 
-export default function PostCard({ post, onLike, isLiking }: PostCardProps) {
-  const { toast } = useToast();
-  const [showComments, setShowComments] = useState(false);
-  const [commentText, setCommentText] = useState("");
+export default function PostCard({ post, currentUser, onLike, onDelete }: PostCardProps) {
+  const [isLiked, setIsLiked] = useState(post.isLiked || false);
+  const [likesCount, setLikesCount] = useState(post.likesCount || 0);
 
-  const commentMutation = useMutation({
-    mutationFn: async () => {
-      await apiRequest("POST", `/api/posts/${post.id}/comments`, {
-        content: commentText,
-      });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
-      setCommentText("");
-      toast({
-        title: "Comment added",
-        description: "Your comment has been posted.",
-      });
-    },
-    onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
-      toast({
-        title: "Error",
-        description: "Failed to add comment",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const getInitials = (firstName?: string, lastName?: string) => {
-    return `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase() || 'U';
+  const handleLike = async () => {
+    const newIsLiked = !isLiked;
+    setIsLiked(newIsLiked);
+    setLikesCount(prev => newIsLiked ? prev + 1 : prev - 1);
+    onLike(post.id);
   };
 
-  const getFullName = (user: any) => {
-    return `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'User';
-  };
-
-  const getProfessionalTitle = (user: any) => {
-    switch (user.professionalStatus) {
-      case "doctor":
-        return `${user.specialty ? `${user.specialty} ` : ''}Physician`;
-      case "resident":
-        return `${user.specialty ? `${user.specialty} ` : ''}Resident`;
-      case "medical_student":
-        return "Medical Student";
-      case "premed":
-        return "Pre-Med Student";
-      default:
-        return "Medical Professional";
+  const handleDelete = () => {
+    if (onDelete) {
+      onDelete(post.id);
     }
   };
 
-  const formatTime = (timestamp: string) => {
-    try {
-      return formatDistanceToNow(new Date(timestamp), { addSuffix: true });
-    } catch {
-      return 'Recently';
+  const getInitials = (firstName?: string | null, lastName?: string | null) => {
+    return `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase();
+  };
+
+  const getProfessionalDisplay = (status: string) => {
+    switch (status) {
+      case 'doctor': return 'Doctor';
+      case 'resident': return 'Resident';
+      case 'medical_student': return 'Medical Student';
+      case 'premed': return 'Pre-Med';
+      default: return status;
     }
-  };
-
-  const getInstitution = (user: any) => {
-    if (user.workOrganization) return user.workOrganization;
-    if (user.institution) return user.institution;
-    return "";
-  };
-
-  const renderContent = (content: string) => {
-    // Simple hashtag highlighting
-    return content.split(' ').map((word, index) => {
-      if (word.startsWith('#')) {
-        return (
-          <span key={index} className="text-blue-600 font-medium">
-            {word}{' '}
-          </span>
-        );
-      }
-      return word + ' ';
-    });
   };
 
   return (
-    <Card className="border-0 border-b border-gray-200 rounded-none">
-      <div className="p-4">
-        <div className="flex items-start space-x-3 mb-3">
-          <Avatar className="w-10 h-10">
-            <AvatarImage src={post.author.profileImageUrl || ""} />
-            <AvatarFallback>
-              {getInitials(post.author.firstName, post.author.lastName)}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <div className="flex items-center space-x-2">
-              <h3 className="font-semibold text-sm">{getFullName(post.author)}</h3>
-              <span className="text-xs text-gray-500">•</span>
-              <span className="text-xs text-gray-500">
-                {formatTime(post.createdAt)}
-              </span>
+    <Card className="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+      <CardHeader className="pb-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <Avatar className="h-10 w-10">
+              <AvatarImage src={post.author.profileImageUrl || undefined} />
+              <AvatarFallback className="bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400">
+                {getInitials(post.author.firstName, post.author.lastName)}
+              </AvatarFallback>
+            </Avatar>
+            <div>
+              <p className="font-semibold text-gray-900 dark:text-white">
+                {post.author.firstName} {post.author.lastName}
+              </p>
+              <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+                <span>{getProfessionalDisplay(post.author.professionalStatus)}</span>
+                {post.author.specialty && (
+                  <>
+                    <span>•</span>
+                    <span>{post.author.specialty}</span>
+                  </>
+                )}
+                <span>•</span>
+                <span>{formatDistanceToNow(new Date(post.createdAt))} ago</span>
+              </div>
             </div>
-            <p className="text-xs text-gray-600">
-              {getProfessionalTitle(post.author)}
-              {getInstitution(post.author) && ` at ${getInstitution(post.author)}`}
-            </p>
           </div>
-          <Button variant="ghost" size="sm">
-            <MoreHorizontal className="w-4 h-4 text-gray-400" />
-          </Button>
+          
+          {currentUser && currentUser.id === post.authorId && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={handleDelete} className="text-red-600 dark:text-red-400">
+                  Delete Post
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
-        
-        <div className="mb-3">
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">
-            {renderContent(post.content)}
-          </p>
-        </div>
+      </CardHeader>
 
-        {/* Engagement Actions */}
-        <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onLike}
-            disabled={isLiking}
-            className={`flex items-center space-x-2 ${
-              post.isLiked 
-                ? "text-blue-600 hover:text-blue-700" 
-                : "text-gray-600 hover:text-blue-600"
-            }`}
-          >
-            <ThumbsUp className={`w-4 h-4 ${post.isLiked ? "fill-current" : ""}`} />
-            <span className="text-sm">{post.likesCount}</span>
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setShowComments(!showComments)}
-            className="flex items-center space-x-2 text-gray-600 hover:text-blue-600"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span className="text-sm">{post.commentsCount}</span>
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="flex items-center space-x-2 text-gray-600 hover:text-blue-600"
-          >
-            <Share className="w-4 h-4" />
-            <span className="text-sm">Share</span>
-          </Button>
-        </div>
+      <CardContent className="pt-0">
+        <p className="text-gray-900 dark:text-white mb-4 whitespace-pre-wrap">
+          {post.content}
+        </p>
 
-        {/* Comments Section */}
-        {showComments && (
-          <div className="mt-4 pt-4 border-t border-gray-100">
-            <div className="flex space-x-2 mb-3">
-              <input
-                type="text"
-                placeholder="Add a comment..."
-                value={commentText}
-                onChange={(e) => setCommentText(e.target.value)}
-                className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:border-transparent"
-                onKeyPress={(e) => {
-                  if (e.key === 'Enter' && commentText.trim() && !commentMutation.isPending) {
-                    commentMutation.mutate();
-                  }
-                }}
-              />
-              <Button
-                size="sm"
-                onClick={() => commentMutation.mutate()}
-                disabled={!commentText.trim() || commentMutation.isPending}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
-              >
-                {commentMutation.isPending ? "..." : "Post"}
-              </Button>
-            </div>
+        {post.imageUrl && (
+          <div className="mb-4">
+            <img
+              src={post.imageUrl}
+              alt="Post image"
+              className="w-full rounded-lg object-cover max-h-96"
+            />
           </div>
         )}
-      </div>
+
+        <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
+          <div className="flex items-center space-x-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleLike}
+              className={`flex items-center space-x-2 ${
+                isLiked 
+                  ? "text-red-600 dark:text-red-400" 
+                  : "text-gray-600 dark:text-gray-400"
+              }`}
+            >
+              <Heart className={`h-5 w-5 ${isLiked ? "fill-current" : ""}`} />
+              <span>{likesCount}</span>
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="sm"
+              className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
+            >
+              <MessageCircle className="h-5 w-5" />
+              <span>{post.commentsCount}</span>
+            </Button>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-gray-600 dark:text-gray-400"
+          >
+            <Share2 className="h-5 w-5" />
+          </Button>
+        </div>
+      </CardContent>
     </Card>
   );
 }

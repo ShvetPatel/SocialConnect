@@ -160,7 +160,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(posts)
       .where(and(eq(posts.id, postId), eq(posts.authorId, userId)));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Connection operations

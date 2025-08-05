@@ -1,72 +1,76 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { UserRound, Users, MessageCircle, GraduationCap } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Stethoscope, Users, MessageSquare, BookOpen } from "lucide-react";
 
 export default function Landing() {
-  const handleSignIn = () => {
-    window.location.href = "/api/login";
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-600 to-blue-700">
-      {/* Mobile App Container */}
-      <div className="max-w-md mx-auto bg-white min-h-screen relative">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 text-center">
-          <div className="mb-4">
-            <UserRound className="w-16 h-16 mx-auto mb-2" />
-            <h1 className="text-2xl font-bold">MedConnect</h1>
-            <p className="text-blue-100 text-sm">Professional Medical Network</p>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
+      <div className="container mx-auto px-4 py-16">
+        {/* Hero Section */}
+        <div className="text-center mb-16">
+          <div className="flex justify-center mb-6">
+            <Stethoscope className="h-16 w-16 text-blue-600 dark:text-blue-400" />
+          </div>
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+            MedConnect
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+            The professional network for medical professionals. Connect, learn, and grow your career in healthcare.
+          </p>
+          <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
+            <Button size="lg" className="w-full sm:w-auto" asChild>
+              <a href="/api/login">Get Started</a>
+            </Button>
+            <Button size="lg" variant="outline" className="w-full sm:w-auto">
+              Learn More
+            </Button>
           </div>
         </div>
 
-        {/* Onboarding Content */}
-        <div className="flex-1 p-6 flex flex-col justify-center">
-          <div className="text-center mb-8">
-            <h2 className="text-xl font-semibold mb-3">Connect with Medical Professionals</h2>
-            <p className="text-gray-600 leading-relaxed">Join a community of doctors, medical students, and pre-med students. Network, learn, and grow together.</p>
-          </div>
+        {/* Features Section */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg">
+            <CardHeader>
+              <Users className="h-12 w-12 text-blue-600 dark:text-blue-400 mb-4" />
+              <CardTitle className="text-gray-900 dark:text-white">Connect</CardTitle>
+              <CardDescription className="text-gray-600 dark:text-gray-300">
+                Network with doctors, residents, medical students, and pre-med students worldwide.
+              </CardDescription>
+            </CardHeader>
+          </Card>
 
-          {/* Feature highlights */}
-          <div className="space-y-4 mb-8">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                <Users className="w-5 h-5 text-green-600" />
-              </div>
-              <div>
-                <h3 className="font-medium">Professional Networking</h3>
-                <p className="text-sm text-gray-600">Connect with peers and mentors</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-blue-600" />
-              </div>
-              <div>
-                <h3 className="font-medium">Educational Content</h3>
-                <p className="text-sm text-gray-600">Share knowledge and experiences</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
-                <MessageCircle className="w-5 h-5 text-purple-600" />
-              </div>
-              <div>
-                <h3 className="font-medium">Secure Messaging</h3>
-                <p className="text-sm text-gray-600">Private conversations with professionals</p>
-              </div>
-            </div>
-          </div>
+          <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg">
+            <CardHeader>
+              <MessageSquare className="h-12 w-12 text-green-600 dark:text-green-400 mb-4" />
+              <CardTitle className="text-gray-900 dark:text-white">Collaborate</CardTitle>
+              <CardDescription className="text-gray-600 dark:text-gray-300">
+                Share insights, discuss cases, and collaborate on research projects.
+              </CardDescription>
+            </CardHeader>
+          </Card>
 
-          {/* CTA Button */}
-          <div className="space-y-3">
-            <Button 
-              onClick={handleSignIn}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium"
-            >
-              Sign In with Replit
-            </Button>
-          </div>
+          <Card className="bg-white dark:bg-gray-800 border-0 shadow-lg">
+            <CardHeader>
+              <BookOpen className="h-12 w-12 text-purple-600 dark:text-purple-400 mb-4" />
+              <CardTitle className="text-gray-900 dark:text-white">Learn</CardTitle>
+              <CardDescription className="text-gray-600 dark:text-gray-300">
+                Access educational content, stay updated with medical advances.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            Ready to join the community?
+          </h2>
+          <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
+            Connect with thousands of medical professionals today.
+          </p>
+          <Button size="lg" asChild>
+            <a href="/api/login">Join MedConnect</a>
+          </Button>
         </div>
       </div>
     </div>
