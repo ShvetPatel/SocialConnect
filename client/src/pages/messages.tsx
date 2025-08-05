@@ -94,7 +94,7 @@ export default function Messages() {
 
       {/* Message List */}
       <div className="pb-20">
-        {conversations && conversations.length > 0 ? (
+        {conversations && Array.isArray(conversations) && conversations.length > 0 ? (
           conversations.map((conversation: any) => (
             <div
               key={conversation.user.id}
@@ -133,7 +133,7 @@ export default function Messages() {
         )}
       </div>
 
-      <BottomNavigation currentPath="/messages" />
+      <BottomNavigation />
     </div>
   );
 }

@@ -172,13 +172,13 @@ export default function Home() {
 
         {/* Feed Posts */}
         <div>
-          {posts && posts.length > 0 ? (
+          {posts && Array.isArray(posts) && posts.length > 0 ? (
             posts.map((post: any) => (
               <PostCard
                 key={post.id}
                 post={post}
+                currentUser={user}
                 onLike={() => likeMutation.mutate(post.id)}
-                isLiking={likeMutation.isPending}
               />
             ))
           ) : (
@@ -189,7 +189,7 @@ export default function Home() {
         </div>
       </div>
 
-      <BottomNavigation currentPath="/" />
+      <BottomNavigation />
     </div>
   );
 }

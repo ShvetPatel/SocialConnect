@@ -247,7 +247,7 @@ export default function Profile() {
         </Card>
       </div>
 
-      <BottomNavigation currentPath="/profile" />
+      <BottomNavigation />
     </div>
   );
 }

@@ -171,15 +171,13 @@ export default function Search() {
               </div>
             ))}
           </div>
-        ) : searchResults && searchResults.length > 0 ? (
+        ) : searchResults && Array.isArray(searchResults) && searchResults.length > 0 ? (
           <div>
             {searchResults.map((searchUser: any) => (
               <UserCard
                 key={searchUser.id}
                 user={searchUser}
-                onConnect={() => connectMutation.mutate(searchUser.id)}
-                isConnecting={connectMutation.isPending}
-                currentUserId={user.id}
+                currentUser={user}
               />
             ))}
           </div>
@@ -190,7 +188,7 @@ export default function Search() {
         )}
       </div>
 
-      <BottomNavigation currentPath="/search" />
+      <BottomNavigation />
     </div>
   );
 }

@@ -183,11 +183,9 @@ export class DatabaseStorage implements IStorage {
       .select({
         connection: connections,
         requester: users,
-        addressee: users,
       })
       .from(connections)
       .innerJoin(users, eq(connections.requesterId, users.id))
-      .innerJoin(users, eq(connections.addresseeId, users.id))
       .where(
         and(
           or(eq(connections.requesterId, userId), eq(connections.addresseeId, userId)),
@@ -195,11 +193,23 @@ export class DatabaseStorage implements IStorage {
         )
       );
 
-    return result.map(({ connection, requester, addressee }) => ({
-      ...connection,
-      requester,
-      addressee,
-    }));
+    // Get addressee details separately to avoid alias conflicts
+    const enrichedConnections = await Promise.all(
+      result.map(async ({ connection, requester }) => {
+        const [addressee] = await db
+          .select()
+          .from(users)
+          .where(eq(users.id, connection.addresseeId));
+        
+        return {
+          ...connection,
+          requester,
+          addressee,
+        };
+      })
+    );
+
+    return enrichedConnections;
   }
 
   async getConnectionStatus(requesterId: string, addresseeId: string): Promise<Connection | undefined> {
