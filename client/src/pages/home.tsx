@@ -118,9 +118,9 @@ export default function Home() {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-white min-h-screen relative">
+    <div className="max-w-md mx-auto bg-gray-50 dark:bg-gray-900 min-h-screen relative">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 p-4 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <Avatar className="w-8 h-8">
@@ -128,9 +128,10 @@ export default function Home() {
               <AvatarFallback>{getInitials(user.firstName, user.lastName)}</AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="text-lg font-semibold">
+              <h1 className="text-lg font-semibold text-gray-900 dark:text-white">
                 {getTimeOfDay()}, {user.firstName || "there"}
               </h1>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Welcome to MedConnect</p>
             </div>
           </div>
           <div className="flex items-center space-x-4">
@@ -156,34 +157,39 @@ export default function Home() {
       {/* Feed Content */}
       <div className="pb-20">
         {/* Create Post Card */}
-        <div className="bg-white border-b border-gray-200 p-4">
+        <div className="bg-white dark:bg-gray-800 mx-4 mt-4 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
           <Button
-            variant="outline"
-            className="w-full justify-start text-gray-500 h-12"
+            variant="ghost"
+            className="w-full justify-start text-gray-500 dark:text-gray-400 h-12 bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-lg"
             onClick={() => navigate("/create-post")}
           >
             <Avatar className="w-8 h-8 mr-3">
               <AvatarImage src={user.profileImageUrl || ""} />
-              <AvatarFallback>{getInitials(user.firstName, user.lastName)}</AvatarFallback>
+              <AvatarFallback className="bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400">{getInitials(user.firstName, user.lastName)}</AvatarFallback>
             </Avatar>
             Share your medical insights...
           </Button>
         </div>
 
         {/* Feed Posts */}
-        <div>
+        <div className="px-4 space-y-4 mt-4">
           {posts && Array.isArray(posts) && posts.length > 0 ? (
             posts.map((post: any) => (
-              <PostCard
-                key={post.id}
-                post={post}
-                currentUser={user}
-                onLike={() => likeMutation.mutate(post.id)}
-              />
+              <div key={post.id} className="rounded-xl overflow-hidden shadow-sm">
+                <PostCard
+                  post={post}
+                  currentUser={user}
+                  onLike={() => likeMutation.mutate(post.id)}
+                />
+              </div>
             ))
           ) : (
-            <div className="p-8 text-center text-gray-500">
-              <p>No posts yet. Start connecting with medical professionals to see their updates!</p>
+            <div className="bg-white dark:bg-gray-800 p-8 text-center text-gray-500 dark:text-gray-400 rounded-xl shadow-sm">
+              <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                <MessageCircle className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+              </div>
+              <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Welcome to MedConnect!</h3>
+              <p className="text-sm">Start connecting with medical professionals to see their updates and insights.</p>
             </div>
           )}
         </div>

@@ -161,7 +161,7 @@ export default function UserCard({ user, currentUser, connection, showConnectBut
   };
 
   return (
-    <Card className="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+    <Card className="w-full bg-white dark:bg-gray-800 border-0 shadow-sm rounded-xl">
       <CardHeader className="pb-3">
         <div className="flex items-center space-x-4">
           <Avatar className="h-12 w-12">

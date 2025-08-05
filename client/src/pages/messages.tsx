@@ -81,9 +81,9 @@ export default function Messages() {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-white min-h-screen relative">
+    <div className="max-w-md mx-auto bg-gray-50 dark:bg-gray-900 min-h-screen relative">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 p-4 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-semibold">Messages</h1>
           <Button variant="ghost" size="sm">
@@ -93,12 +93,12 @@ export default function Messages() {
       </div>
 
       {/* Message List */}
-      <div className="pb-20">
+      <div className="pb-20 px-4 mt-4 space-y-3">
         {conversations && Array.isArray(conversations) && conversations.length > 0 ? (
           conversations.map((conversation: any) => (
             <div
               key={conversation.user.id}
-              className="bg-white border-b border-gray-200 p-4 flex items-center space-x-3 hover:bg-gray-50 cursor-pointer"
+              className="bg-white dark:bg-gray-800 p-4 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
             >
               <Avatar className="w-12 h-12">
                 <AvatarImage src={conversation.user.profileImageUrl || ""} />
@@ -126,8 +126,11 @@ export default function Messages() {
             </div>
           ))
         ) : (
-          <div className="p-8 text-center text-gray-500">
-            <p className="mb-4">No conversations yet</p>
+          <div className="bg-white dark:bg-gray-800 p-8 text-center text-gray-500 dark:text-gray-400 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+            <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+              <MessageSquare className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+            </div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-2">No conversations yet</h3>
             <p className="text-sm">Connect with medical professionals to start messaging</p>
           </div>
         )}

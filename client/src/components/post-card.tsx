@@ -51,7 +51,7 @@ export default function PostCard({ post, currentUser, onLike, onDelete }: PostCa
   };
 
   return (
-    <Card className="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+    <Card className="w-full bg-white dark:bg-gray-800 border-0 shadow-none">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">

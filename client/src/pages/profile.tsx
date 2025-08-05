@@ -89,9 +89,9 @@ export default function Profile() {
   const postsCount = userPosts?.filter((post: any) => post.authorId === user.id)?.length || 0;
 
   return (
-    <div className="max-w-md mx-auto bg-white min-h-screen relative">
+    <div className="max-w-md mx-auto bg-gray-50 dark:bg-gray-900 min-h-screen relative">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 p-4 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-semibold">Profile</h1>
           <Button variant="ghost" size="sm">
@@ -103,7 +103,7 @@ export default function Profile() {
       {/* Profile Content */}
       <div className="pb-20">
         {/* Profile Header */}
-        <div className="bg-white p-6 text-center border-b border-gray-200">
+        <div className="bg-white dark:bg-gray-800 mx-4 mt-4 p-6 text-center rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
           <Avatar className="w-20 h-20 mx-auto mb-3">
             <AvatarImage src={user.profileImageUrl || ""} />
             <AvatarFallback className="text-xl">{getInitials(user.firstName, user.lastName)}</AvatarFallback>

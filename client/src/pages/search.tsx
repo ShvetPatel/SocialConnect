@@ -107,9 +107,9 @@ export default function Search() {
   if (!user) return null;
 
   return (
-    <div className="max-w-md mx-auto bg-white min-h-screen relative">
+    <div className="max-w-md mx-auto bg-gray-50 dark:bg-gray-900 min-h-screen relative">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 p-4 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center space-x-3">
           <Button variant="ghost" size="sm" onClick={() => navigate("/")}>
             <ArrowLeft className="w-5 h-5 text-gray-600" />
@@ -130,7 +130,7 @@ export default function Search() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="bg-white border-b border-gray-200 px-4 py-2">
+      <div className="bg-white dark:bg-gray-800 mx-4 mt-4 px-4 py-3 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
         <div className="flex space-x-2 overflow-x-auto">
           {FILTER_OPTIONS.map((option) => (
             <Badge
@@ -150,7 +150,7 @@ export default function Search() {
       </div>
 
       {/* Search Results */}
-      <div className="pb-20">
+      <div className="pb-20 px-4 mt-4 space-y-3">
         {searchQuery.length < 2 ? (
           <div className="p-8 text-center text-gray-500">
             <p>Enter at least 2 characters to search for medical professionals</p>
@@ -172,7 +172,7 @@ export default function Search() {
             ))}
           </div>
         ) : searchResults && Array.isArray(searchResults) && searchResults.length > 0 ? (
-          <div>
+          <div className="space-y-3">
             {searchResults.map((searchUser: any) => (
               <UserCard
                 key={searchUser.id}
@@ -182,8 +182,12 @@ export default function Search() {
             ))}
           </div>
         ) : (
-          <div className="p-8 text-center text-gray-500">
-            <p>No users found matching your search criteria</p>
+          <div className="bg-white dark:bg-gray-800 p-8 text-center text-gray-500 dark:text-gray-400 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+            <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+              <Search className="w-8 h-8 text-gray-400" />
+            </div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-2">No users found</h3>
+            <p className="text-sm">Try adjusting your search criteria or filters</p>
           </div>
         )}
       </div>

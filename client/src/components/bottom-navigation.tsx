@@ -14,8 +14,8 @@ export default function BottomNavigation() {
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 z-50">
-      <div className="flex justify-around items-center py-2">
+    <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 z-50 max-w-md mx-auto shadow-lg">
+      <div className="flex justify-around items-center py-2 px-4 safe-area-pb">
         {navItems.map(({ path, icon: Icon, label }) => {
           const isActive = location === path;
           return (
