@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import BottomNavigation from "@/components/bottom-navigation";
-import { Edit } from "lucide-react";
+import { Edit, MessageSquare } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
 export default function Messages() {
